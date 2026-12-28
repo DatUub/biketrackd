@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Home
@@ -42,7 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.biketrackd.app.R
 import com.biketrackd.app.ui.LocalFontScale
 
-enum class Screen { LANDING, GPS, SPEEDOMETER, APPS, BIKES, MAINTENANCE, STATISTICS, ABOUT, SETTINGS }
+enum class Screen { LANDING, GPS, SPEEDOMETER, SENSORS, APPS, BIKES, MAINTENANCE, STATISTICS, ABOUT, SETTINGS }
 
 @Composable
 fun Sidebar(
@@ -85,6 +86,12 @@ fun Sidebar(
             label = stringResource(R.string.desc_sidebar_panel),
             selected = currentScreen == Screen.SPEEDOMETER,
             onClick = { onScreenSelected(Screen.SPEEDOMETER) },
+        )
+        SidebarButton(
+            icon = { Icon(Icons.Default.Bluetooth, contentDescription = stringResource(R.string.desc_sidebar_sensors), modifier = Modifier.size(24.dp)) },
+            label = stringResource(R.string.desc_sidebar_sensors),
+            selected = currentScreen == Screen.SENSORS,
+            onClick = { onScreenSelected(Screen.SENSORS) },
         )
         SidebarButton(
             icon = { Icon(Icons.Default.Apps, contentDescription = stringResource(R.string.desc_sidebar_apps), modifier = Modifier.size(24.dp)) },

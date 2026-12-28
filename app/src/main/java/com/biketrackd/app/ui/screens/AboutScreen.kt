@@ -100,10 +100,24 @@ fun AboutScreen(onMenuClick: (() -> Unit)? = null, modifier: Modifier = Modifier
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "github.com/higorslva/biketrackd",
+                    text = "Fork: github.com/DatUub/biketrackd",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Medium,
+                    modifier = Modifier.clickable {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/DatUub/biketrackd"))
+                        context.startActivity(intent)
+                    },
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = "Upstream: BikeTrackd by Higor Silva (github.com/higorslva/biketrackd)",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Center,
                     modifier = Modifier.clickable {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/higorslva/biketrackd"))
                         context.startActivity(intent)

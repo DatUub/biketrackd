@@ -61,6 +61,7 @@ import com.biketrackd.app.data.PedalSession
 import com.biketrackd.app.data.SidebarPreferences
 import com.biketrackd.app.data.ThemePreferences
 import com.biketrackd.app.data.DeviceControlsPreferences
+import com.biketrackd.app.ble.CyclamiBleManager
 import com.biketrackd.app.headunit.DeviceControls
 import com.biketrackd.app.headunit.HeadunitManager
 import com.biketrackd.app.location.DeviceThermalManager
@@ -80,6 +81,7 @@ import com.biketrackd.app.ui.screens.SettingsScreen
 import com.biketrackd.app.ui.screens.SpeedometerScreen
 import com.biketrackd.app.ui.screens.AboutScreen
 import com.biketrackd.app.ui.screens.AppsScreen
+import com.biketrackd.app.ui.screens.SensorsGearsScreen
 import com.biketrackd.app.ui.screens.StatsScreen
 import com.biketrackd.app.ui.theme.GpsOssTheme
 import com.biketrackd.app.weather.WeatherRepository
@@ -137,6 +139,7 @@ class MainActivity : ComponentActivity() {
         MapLibre.getInstance(this)
 
         LocationRepository.init(this)
+        CyclamiBleManager.init(this, HeadunitPreferences.getLastBikeId(this))
         DeviceThermalManager.init(this)
 
         DeviceControls.applyKeepScreenOn(this, DeviceControlsPreferences.isKeepScreenOn(this))
@@ -226,6 +229,9 @@ class MainActivity : ComponentActivity() {
                             DeviceControls.setDnd(this@MainActivity, locationState.isSessionActive)
                         }
                     }
+                }
+                LaunchedEffect(selectedBikeId) {
+                    CyclamiBleManager.setActiveBike(selectedBikeId)
                 }
                 LaunchedEffect(bikesState, selectedBikeId) {
                     if (bikesState != null && selectedBikeId != null && bikes.none { it.id == selectedBikeId }) {
@@ -338,6 +344,7 @@ class MainActivity : ComponentActivity() {
                                     isBatteryCharging = isBatteryCharging,
                                     wornCritical = wornCritical,
                                 )
+                                Screen.SENSORS -> SensorsGearsScreen(onMenuClick = menuClick)
                                 Screen.APPS -> AppsScreen(onMenuClick = menuClick)
                                 Screen.BIKES -> BikesScreen(onMenuClick = menuClick)
                                 Screen.MAINTENANCE -> MaintenanceScreen(onMenuClick = menuClick)
@@ -589,6 +596,7 @@ class MainActivity : ComponentActivity() {
     private fun observeLocationForWeather() {
         lifecycleScope.launch {
             LocationRepository.state.collect { state ->
+                CyclamiBleManager.onLocationUpdate(state)
                 if (state.hasFix) {
                     WeatherRepository.refresh(
                         state.latitude, state.longitude,

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App -->
-    <string name="app_name">BikeTrackd</string>
+    <string name="app_name">Oyolami BikeTrackd</string>
 
     <!-- Sidebar -->
     <string name="desc_sidebar_apps">APPS</string>
@@ -16,6 +16,8 @@
     <string name="desc_sidebar_stats">STATS</string>
     <string name="desc_sidebar_gps">GPS</string>
     <string name="desc_sidebar_panel">DASHBOARD</string>
+    <string name="desc_sidebar_sensors">SENSORS</string>
+    <string name="screen_sensors">Sensors &amp; Gears</string>
     <string name="desc_sidebar_bikes">BIKES</string>
     <string name="desc_sidebar_maintenance">MAINT.</string>
     <string name="desc_sidebar_options">SETTINGS</string>
@@ -179,11 +181,11 @@
     <string name="label_no_maps">No saved maps</string>
     <string name="btn_download_city">Download by city</string>
     <string name="desc_sidebar_about">ABOUT</string>
-    <string name="about_title">BikeTrackd</string>
-    <string name="about_desc">Open-source offline bike computer</string>
-    <string name="about_link">github.com/higorslva/biketrackd</string>
+    <string name="about_title">Oyolami BikeTrackd</string>
+    <string name="about_desc">Fork of BikeTrackd with CYCLAMI C1 BLE cadence/speed, GPS Wheel RPM, and gear shift tracking</string>
+    <string name="about_link">github.com/DatUub/biketrackd</string>
     <string name="about_version">Version %s</string>
-    <string name="about_license">Licensed under MIT</string>
+    <string name="about_license">MIT License — © 2026 Higor Silva · © 2026 DatUub (modifications)</string>
     <string name="about_fonts">Font: Manrope (SIL Open Font License 1.1)</string>
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
     <!-- Headunit -->
@@ -194,7 +196,7 @@
     <string name="label_headunit_kiosk_desc">Lock the device to BikeTrackd when it starts.</string>
     <string name="label_headunit_not_owner">Full kiosk (no exit gesture) needs device owner. Screen pinning still works.</string>
     <string name="btn_headunit_help">How to enable full kiosk</string>
-    <string name="headunit_owner_command">Run this once with adb on a device without accounts:\n\nadb shell dpm set-device-owner com.biketrackd.app/.headunit.HeadunitAdminReceiver\n\nUse a dedicated device for full kiosk.</string>
+    <string name="headunit_owner_command">Run this once with adb on a device without accounts:\n\nadb shell dpm set-device-owner com.oyolami.biketrackd/.headunit.HeadunitAdminReceiver\n\nUse a dedicated device for full kiosk.</string>
     <string name="btn_headunit_set_home">Set as home app</string>
     <string name="btn_headunit_restore_home">Restore system launcher</string>
     <string name="btn_headunit_open_settings">Open Android settings</string>

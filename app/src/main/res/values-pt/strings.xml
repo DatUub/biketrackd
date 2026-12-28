@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App -->
-    <string name="app_name">BikeTrackd</string>
+    <string name="app_name">Oyolami BikeTrackd</string>
 
     <!-- Sidebar -->
     <string name="desc_sidebar_apps">APPS</string>
@@ -16,6 +16,8 @@
     <string name="desc_sidebar_stats">ESTAT</string>
     <string name="desc_sidebar_gps">GPS</string>
     <string name="desc_sidebar_panel">PAINEL</string>
+    <string name="desc_sidebar_sensors">SENSORES</string>
+    <string name="screen_sensors">Sensores e Marchas</string>
     <string name="desc_sidebar_bikes">BIKES</string>
     <string name="desc_sidebar_maintenance">MANUT.</string>
     <string name="desc_sidebar_options">OP\u00c7\u00d5ES</string>
@@ -177,11 +179,11 @@
     <string name="label_no_maps">Nenhum mapa salvo</string>
     <string name="btn_download_city">Baixar por cidade</string>
     <string name="desc_sidebar_about">SOBRE</string>
-    <string name="about_title">BikeTrackd</string>
-    <string name="about_desc">Ciclocomputador offline de c\u00f3digo aberto</string>
-    <string name="about_link">github.com/higorslva/biketrackd</string>
+    <string name="about_title">Oyolami BikeTrackd</string>
+    <string name="about_desc">Fork do BikeTrackd com BLE CYCLAMI C1, RPM da roda via GPS e rastreamento de marchas</string>
+    <string name="about_link">github.com/DatUub/biketrackd</string>
     <string name="about_version">Vers\u00e3o %s</string>
-    <string name="about_license">Licenciado sob MIT</string>
+    <string name="about_license">Licen\u00e7a MIT — \u00a9 2026 Higor Silva \u00b7 \u00a9 2026 DatUub (modifica\u00e7\u00f5es)</string>
     <string name="about_fonts">Fonte: Manrope (SIL Open Font License 1.1)</string>
     <string name="map_attribution">\u00a9 OpenStreetMap contributors</string>
     <!-- Headunit -->
@@ -192,7 +194,7 @@
     <string name="label_headunit_kiosk_desc">Trava o aparelho no BikeTrackd ao iniciar.</string>
     <string name="label_headunit_not_owner">O quiosque total (sem gesto de sa\u00edda) exige device owner. O pin da tela ainda funciona.</string>
     <string name="btn_headunit_help">Como ativar o quiosque total</string>
-    <string name="headunit_owner_command">Rode uma vez via adb num aparelho sem contas:\n\nadb shell dpm set-device-owner com.biketrackd.app/.headunit.HeadunitAdminReceiver\n\nUse um aparelho dedicado para o quiosque total.</string>
+    <string name="headunit_owner_command">Rode uma vez via adb num aparelho sem contas:\n\nadb shell dpm set-device-owner com.oyolami.biketrackd/.headunit.HeadunitAdminReceiver\n\nUse um aparelho dedicado para o quiosque total.</string>
     <string name="btn_headunit_set_home">Definir como app de in\u00edcio</string>
     <string name="btn_headunit_restore_home">Restaurar o launcher do sistema</string>
     <string name="btn_headunit_open_settings">Abrir configura\u00e7\u00f5es do Android</string>

@@ -19,7 +19,7 @@ android {
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "com.biketrackd.app"
+        applicationId = "com.oyolami.biketrackd"
         minSdk = 21
         targetSdk = 34
         versionCode = versionCodeVal
@@ -37,10 +37,13 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = rootProject.file("biketrackd.keystore")
-            storePassword = keystoreProps?.getProperty("storePassword") ?: ""
-            keyAlias = "biketrackd"
-            keyPassword = keystoreProps?.getProperty("keyPassword") ?: ""
+            val keystoreFile = rootProject.file("biketrackd.keystore")
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
+                storePassword = keystoreProps?.getProperty("storePassword") ?: ""
+                keyAlias = "biketrackd"
+                keyPassword = keystoreProps?.getProperty("keyPassword") ?: ""
+            }
         }
     }
 
@@ -54,7 +57,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
+            if (rootProject.file("biketrackd.keystore").exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
