@@ -366,10 +366,9 @@ private fun GearsTabContent() {
                                 Text(dirLabel, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = dirColor)
                             }
                             Text(
-                                text = "%s · %.2f %s · %.1f %s · %.0f rpm · %s".format(
+                                text = "%s · %s · %.1f %s · %.0f rpm · %s".format(
                                     formatElapsed(ev.rideElapsedMs),
-                                    UnitFormatter.distanceMetersToUnit(ev.distanceKm * 1000f, unitSystem),
-                                    UnitFormatter.distanceUnit(unitSystem),
+                                    UnitFormatter.formatLongDistance(ev.distanceKm * 1000f, unitSystem),
                                     UnitFormatter.speedKmhToUnit(ev.speedKmh, unitSystem),
                                     UnitFormatter.speedUnit(unitSystem),
                                     ev.cadenceRpm,
